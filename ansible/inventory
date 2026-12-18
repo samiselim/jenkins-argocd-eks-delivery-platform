@@ -1,5 +1,14 @@
+# Example inventory: replace the 192.0.2.x documentation addresses with your hosts.
+# Terraform (infra/main.tf, local_file.public_ips) can generate the jenkins and eks_nodes groups.
 [jenkins]
-15.237.175.143
+jenkins-1 ansible_host=192.0.2.10
+
 [eks_nodes]
-35.180.203.188
-13.38.104.123
+eks-node-1 ansible_host=192.0.2.21
+eks-node-2 ansible_host=192.0.2.22
+
+[nexus]
+nexus-1 ansible_host=192.0.2.30
+
+[sonarqube]
+sonarqube-1 ansible_host=192.0.2.40

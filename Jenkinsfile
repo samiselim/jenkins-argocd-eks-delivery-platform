@@ -4,7 +4,7 @@ pipeline {
     AWS_ACCESS_KEY_ID = credentials('aws_access_key')
     AWS_SECRET_ACCESS_KEY = credentials('aws_secret_key')
     AWS_DEFAULT_REGION = "eu-west-3"
-    AWS_ACCOUNT_ID = '058264315018'
+    AWS_ACCOUNT_ID = '<AWS_ACCOUNT_ID>'
     
     ECR_BACKEND_NAME = 'nti-backend-image'
     ECR_FRONTEND_NAME = 'nti-frontend-image'
@@ -48,7 +48,7 @@ pipeline {
           sh "sed -i 's|image:.*|image: ${env.BACKEND_REPO_URL}:${env.IMAGE_TAG}|g' ./k8s/backend.yaml"
           sh "sed -i 's|image:.*|image: ${env.FRONTEND_REPO_URL}:${env.IMAGE_TAG}|g' ./k8s/frontend.yaml"
 
-          sh 'git remote set-url origin https://samiselim:${GITHUB_TOKEN}@github.com/samiselim/FinalProject_NTI.git'
+          sh 'git remote set-url origin https://samiselim:${GITHUB_TOKEN}@github.com/samiselim/jenkins-argocd-eks-delivery-platform.git'
           sh 'git add .'
           sh "git commit -m 'Update deployment image to version ${BUILD_NUMBER}'"
           sh 'git push origin HEAD:main'
